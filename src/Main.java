@@ -2,7 +2,7 @@ public class Main {
     public static void main(String[] args) {
 
         Player player1 = new Player("Lamine Yamal", 23, 18);
-        Player player2 = new Player("Kylian Mbappe", 40, 6);
+        Player player2 = new Player("Vinicius Junior", 17, 14);
 
         player1.printInfo();
         player2.printInfo();
