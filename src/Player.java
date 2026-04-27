@@ -1,11 +1,7 @@
-import java.util.ArrayList;
-
 public class Player {
 
     private String name;
     private int goals, assists;
-
-    public static ArrayList <Player> players = new ArrayList<>();
 
     public Player(String name, int goals, int assists){
         this.name = name;
@@ -43,16 +39,6 @@ public class Player {
 
     public void printInfo(){
         System.out.print(name + " | Goals: " + goals + " | Assists: " + assists);
-    }
-
-    public static void addPlayer (Player player){players.add(player);}
-
-    public static void removePlayer(Player player){
-        players.remove(player);
-    }
-
-    public static ArrayList <Player> getPlayers(){
-        return players;
     }
 
 
