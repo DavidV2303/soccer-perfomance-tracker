@@ -33,4 +33,34 @@ public class Team {
         }
     }
 
+    public Player searchPlayer(String name){
+        for (Player player : players){
+            if (player.getName().equals(name)) {
+                return player;
+            }
+        }
+        return null;
+    }
+
+    public void removePlayerByName(String name){
+        for (int i = 0; i < players.size(); i++){
+            if(players.get(i).getName().equals(name)){
+                players.remove(i);
+                break;
+            }
+        }
+    }
+
+    public void updatePlayer(String name, int updatedGoals, int updatedAssists){
+        for (Player player : players){
+            if (player.getName().equals(name)){
+                player.setGoals(updatedGoals);
+                player.setAssists(updatedAssists);
+                break;
+
+            }
+        }
+    }
+
+
 }
