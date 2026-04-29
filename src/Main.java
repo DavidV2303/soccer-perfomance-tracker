@@ -29,13 +29,30 @@ public class Main {
                 System.out.println("Enter the player's name: ");
                 String name = scanner.nextLine();
 
+                while(name.isEmpty()){
+                    System.out.println("Invalid name. Try again:");
+                    name = scanner.nextLine();
+                }
+
                 System.out.println("Enter goals: ");
                 int goals = scanner.nextInt();
                 scanner.nextLine();
 
+                while(goals < 0 ) {
+                    System.out.println("Invalid input. Goals cannot be negative. Try again:");
+                    goals = scanner.nextInt();
+                    scanner.nextLine();
+                }
+
                 System.out.println("Enter Assists: ");
                 int assists = scanner.nextInt();
                 scanner.nextLine();
+
+                while(assists < 0){
+                    System.out.println("Invalid input. Assists cannot be negative. Try again:");
+                    assists = scanner.nextInt();
+                    scanner.nextLine();
+                }
 
                 Player player = new Player(name,goals,assists);
                 team.addPlayer(player);
@@ -65,9 +82,10 @@ public class Main {
                 Player found = team.searchPlayer(name);
 
                 if(found == null){
-                    System.out.println("not found");
+                    System.out.println("Player not found");
                 }
                 else{
+                    System.out.println("Player Found:");
                     found.printInfo();
 
                 }
@@ -77,19 +95,33 @@ public class Main {
                 System.out.println("Enter the player's name: ");
                 String name = scanner.nextLine();
 
-                System.out.println("Update Player's goals: ");
-                int goals = scanner.nextInt();
+                Player found = team.searchPlayer(name);
+                if (found == null) {
+                    System.out.println("Player not Found. Update Failed");
+                }else {
+                    System.out.println("Update Player's goals: ");
+                    int goals = scanner.nextInt();
 
-                System.out.println("Update Player's assists: ");
-                int assists = scanner.nextInt();
+                    System.out.println("Update Player's assists: ");
+                    int assists = scanner.nextInt();
 
-                team.updatePlayer(name,goals,assists);
+                    System.out.println("Player updated successfully");
+
+
+                    team.updatePlayer(name, goals, assists);
+                }
 
             } else if (choice == 6) {
 
                 System.out.println("Enter the player's name: ");
                 String name = scanner.nextLine();
-                team.removePlayerByName(name);
+                Player found = team.searchPlayer(name);
+                if (found == null) {
+                    System.out.println("Player not found. Nothing Removed.");
+                }else{
+                    team.removePlayerByName(name);
+                    System.out.println("Player removed successfully");
+                }
 
             } else if (choice == 7) {
 
