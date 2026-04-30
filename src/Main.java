@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -7,6 +8,8 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         Team team = new Team();
+
+        team.loadFromFile();
 
         while(true){
 
@@ -17,7 +20,8 @@ public class Main {
             System.out.println("4. Search Player");
             System.out.println("5. Update Player");
             System.out.println("6. Delete Player");
-            System.out.println("7. Exit");
+            System.out.println("7. Filter Players by Contributions");
+            System.out.println("8. Exit");
 
 
 
@@ -29,7 +33,7 @@ public class Main {
                 System.out.println("Enter the player's name: ");
                 String name = scanner.nextLine();
 
-                while(name.isEmpty()){
+                while(name.trim().isEmpty()){
                     System.out.println("Invalid name. Try again:");
                     name = scanner.nextLine();
                 }
@@ -123,8 +127,24 @@ public class Main {
                     System.out.println("Player removed successfully");
                 }
 
-            } else if (choice == 7) {
+            }else if(choice == 7){
 
+                System.out.println("Enter minimum contributions: ");
+                int contributions = scanner.nextInt();
+                List<Player> filtered = team.filterByContributions(contributions);
+
+                if(filtered.isEmpty()){
+                    System.out.println("No players found with that many contributions.");
+                } else{
+                    for (Player player : filtered){
+                        player.printInfo();
+                        System.out.println(" | Total Contributions: " + player.totalContributions());
+                    }
+                }
+
+            } else if (choice == 8) {
+
+                team.saveToFile();
                 scanner.close();
                 break;
 

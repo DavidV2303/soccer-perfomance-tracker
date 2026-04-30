@@ -1,0 +1,6 @@
+Jamal Musiala,5,6
+Aleksandar Pavlovic,4,2
+Dayot Upamecano,2,3
+Luis Diaz,26,21
+Harry Kane,54,7
+Michael Olise,20,29
