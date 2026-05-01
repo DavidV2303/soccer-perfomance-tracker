@@ -12,7 +12,7 @@
 - File I/O
 - Collections (List)
 
-  ## How to Run
+## How to Run
 
 1. Open in IntelliJ
 2. Run Main.java
