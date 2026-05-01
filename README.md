@@ -1,8 +1,19 @@
-Soccer Performance Tracker
+# Player Management System (Java)
 
-Simple Java project that models soccer players using OOP.
+## Features
+- Add, view, update, delete players (CRUD)
+- File persistence (save/load)
+- Filter players by total contributions
+- Menu-driven interface
 
-Features:
-- Player class with encapsulated fields
-- Goal and assist tracking
-- Player comparison system
+## Technologies
+- Java
+- OOP (Object-Oriented Programming)
+- File I/O
+- Collections (List)
+
+  ## How to Run
+
+1. Open in IntelliJ
+2. Run Main.java
+3. use menu options
